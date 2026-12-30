@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale="1.0">
+    <title>SynData</title>
+</head>
+<body>
+<h1>SynData - Synthetic Data Generation Platform</h1>
+<p>Generate synthetic customer data easily.</p>
+<form method="POST" action="/generate">
+    <label>Number of records:</label>
+    <input type="number" name="records" value="100" min="1" max="1000">
+    <button type="submit">Generate Data</button>
+</form>
+{% if data %}
+<h2>Generated {{ records }} Records</h2>
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Age</th>
+        <th>City</th>
+    </tr>
+    {% for row in data %}
+    <tr>
+        <td>{{ row.id }}</td>
+        <td>{{ row.name }}</td>
+        <td>{{ row.age }}</td>
+        <td>{{ row.city }}</td>
+    </tr>
+    {% endfor %}
+</table>
+<br>
+<a href="/download">Download CSV</a>
+{% endif %}
+</body>
+</html>
+
+
